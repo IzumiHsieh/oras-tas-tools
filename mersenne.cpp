@@ -103,29 +103,25 @@ void printPkmn(int nat, int* ivarr) {
 int main() {
     int idx;
     u32 s[N];
-    scanf(" %d", &idx);
-    for (int i=0; i<N; i++) {
-        scanf(" %08x", &s[i]);
-    }
     MersenneTwister mt;
-    mt.setState(idx, s);
+    mt.init(0x1C3EB528);
+    for (int i=0; i<17317; i++) {
+        mt.roll();
+    }
     int ivs[6];
-    int perm[6] = {0, 1, 2, 5, 4, 3};
+    int perm[6] = {0, 1, 2, 4, 5, 3};
     u32 mtvals[8];
     for (int i=0; i<8; i++) {
         mtvals[i] = mt.roll();
     }
-    for (int i=0; i<200; i++) {
-        printf("%d: ", i);
+    for (int i=0; i<1; i++) {
         for (int j=0; j<6; j++) {
             ivs[perm[j]] = mtvals[(i+j) % 8] >> 27; 
         }
         int nat = (25ULL*mtvals[(i+7)%8]) >> 32;
+        printf("%d: ", i);
         printPkmn(nat, ivs);
         mtvals[i % 8] = mt.roll();
     }
-    mt.roll();
-    mt.init(0x64b22310);
-    printf("%08x\n", mt.arr[1]);
     return 0;
 }
